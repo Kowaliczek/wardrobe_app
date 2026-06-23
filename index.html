@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <title>Moja Garderoba</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>👗 Moja Garderoba</h1>
+      <nav class="tabs">
+        <a href="#/" data-tab="wardrobe">Garderoba</a>
+        <a href="#/suggest" data-tab="suggest">Sugestie</a>
+        <a href="#/outfits" data-tab="outfits">Zapisane</a>
+      </nav>
+    </header>
+    <main id="view"></main>
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <!-- File input dla uploadu / aparatu -->
+  <input id="file-input" type="file" accept="image/*" capture="environment" hidden />
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
