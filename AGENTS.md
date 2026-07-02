@@ -4,10 +4,12 @@ Operational guide for agentic coding assistants working in this repository.
 
 ## Project overview
 
-Local-only PWA wardrobe app. 100% client-side: no backend, no accounts. Photos,
+Local-only wardrobe app. 100% client-side: no backend, no accounts. Photos,
 metadata, and AI inference stay in the user's browser (IndexedDB + Transformers.js
-+ MobileNetV2 in a Web Worker). Public `dist/` build serves a `manifest.json` +
-service worker for install-as-PWA.
++ MobileNetV2 in a Web Worker). Public `dist/` build is served by nginx from a
+Docker container (`http://localhost:8080`). **No service worker** — the app is
+not a PWA, it doesn't run offline, and `docker compose down` is expected to
+break the page.
 
 The README and `docs/SPEC.md` are the source of truth for product scope and the
 18 supported style presets (Polish labels, English stable keys). When touching
@@ -129,8 +131,10 @@ is `npm run dev` + add a few items + open the "Sugestie" tab.
 - **Model weights only** come from `huggingface.co` (see `env.remoteHost` in
   `src/ai.js`). User photos must never leave the device — don't add analytics,
   beacons, or remote logging.
-- Service worker registration in `src/main.js` is intentionally guarded by a
-  feature check and registers `./sw.js` only; don't add remote prefetching.
+- Service worker registration in `src/main.js` is intentionally **disabled**.
+  The app is served from a Docker container, not a PWA. A SW caches assets
+  across container restarts and makes it look like the app is still running
+  after `docker compose down`. Don't re-add it.
 
 ### State and storage
 
@@ -154,7 +158,7 @@ src/
   urlImport.js     fetch-based URL import, CORSBlockedError
   styles.css       all styling
   ui/              one render* module per screen
-public/            manifest.json, sw.js, icons/ (PWA assets)
+public/            manifest.json, icons/ (manifest kept for future PWA use)
 docs/              SPEC.md, VERIFIER_REPORT.md
 ```
 
@@ -169,5 +173,5 @@ docs/              SPEC.md, VERIFIER_REPORT.md
   click for a given seed).
 - `index.html` and the build emit `base: './'` (relative paths) so the PWA
   works when served from any subpath. Don't switch to absolute `/`.
-- The service worker (`public/sw.js`) caches `dist/` assets; if you add a new
-  top-level file, update its precache list or the PWA will 404 offline.
+- Don't re-introduce a service worker — see the privacy invariant above.
+  The current build has no offline mode and that is intentional.

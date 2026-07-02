@@ -1,4 +1,4 @@
-// main.js — entry point, hash router, service worker registration.
+// main.js — entry point, hash router. Service worker intentionally not registered.
 import { renderWardrobe } from './ui/wardrobe.js';
 import { renderItemDetail } from './ui/itemDetail.js';
 import { renderSuggestions } from './ui/suggestions.js';
@@ -37,11 +37,6 @@ function route() {
 window.addEventListener('hashchange', route);
 route();
 
-// Register service worker (only in production-ish environments).
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => {
-      console.warn('SW register failed', err);
-    });
-  });
-}
+// Service worker intentionally disabled — app is served from a Docker container,
+// not a PWA. The SW cached assets across container restarts and made it look like
+// the app was still running.

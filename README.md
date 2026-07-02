@@ -53,7 +53,9 @@ Aplikacja rozumie **18 stylów** (lista z bloga eolsen.pl). Wybierz dowolny z pi
 
 ## Instalacja jako PWA
 
-W przeglądarce na telefonie: „Dodaj do ekranu głównego". Aplikacja będzie zachowywać się jak natywna — z ikoną, bez paska adresu, z możliwością pracy offline (po pierwszym otwarciu).
+Aplikacja nie jest teraz instalowana jako PWA — działa tylko kiedy kontener
+docker jest uruchomiony. `manifest.json` został na miejscu na wypadek
+przyszłego powrotu do trybu offline.
 
 ## Struktura
 
