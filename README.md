@@ -19,6 +19,22 @@ npm run build        # produkcyjny bundling → dist/
 npm run preview      # podgląd buildu na http://localhost:4173
 ```
 
+## Uruchomienie w Dockerze
+
+Lekki multi-stage build (Node 20 alpine → nginx 1.27 alpine). Wynik działa jak
+produkcyjna PWA: serwowane z `dist/`, service worker + manifest dostępne,
+asymetryczny cache (haszowane assety `immutable`, `sw.js` / `index.html` zawsze
+świeże).
+
+```bash
+docker compose build   # buduje obraz (pierwsze uruchomienie ~1-2 min)
+docker compose up -d   # kontener w tle, http://localhost:8080
+docker compose down    # zatrzymaj
+docker compose logs -f # logi nginx
+```
+
+Pliki: `Dockerfile`, `nginx.conf`, `docker-compose.yaml`, `.dockerignore`.
+
 Po pierwszym `npm run dev` otwórz `http://localhost:5173`. Dodaj ubranie aparatem / plikiem / linkiem — aplikacja automatycznie:
 
 1. Zrobi miniaturkę 256×256.
